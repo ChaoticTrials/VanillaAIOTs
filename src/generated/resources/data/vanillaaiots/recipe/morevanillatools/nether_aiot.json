@@ -11,24 +11,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "morevanillatools:nether_sword"
-    },
-    {
-      "item": "morevanillatools:nether_pickaxe"
-    },
-    {
-      "item": "morevanillatools:nether_axe"
-    },
-    {
-      "item": "morevanillatools:nether_shovel"
-    },
-    {
-      "item": "morevanillatools:nether_hoe"
-    }
+    "morevanillatools:nether_sword",
+    "morevanillatools:nether_pickaxe",
+    "morevanillatools:nether_axe",
+    "morevanillatools:nether_shovel",
+    "morevanillatools:nether_hoe"
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:nether_aiot"
   }
 }

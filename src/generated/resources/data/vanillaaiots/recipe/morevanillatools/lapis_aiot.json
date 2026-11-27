@@ -11,24 +11,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "morevanillatools:lapis_sword"
-    },
-    {
-      "item": "morevanillatools:lapis_pickaxe"
-    },
-    {
-      "item": "morevanillatools:lapis_axe"
-    },
-    {
-      "item": "morevanillatools:lapis_shovel"
-    },
-    {
-      "item": "morevanillatools:lapis_hoe"
-    }
+    "morevanillatools:lapis_sword",
+    "morevanillatools:lapis_pickaxe",
+    "morevanillatools:lapis_axe",
+    "morevanillatools:lapis_shovel",
+    "morevanillatools:lapis_hoe"
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:lapis_aiot"
   }
 }

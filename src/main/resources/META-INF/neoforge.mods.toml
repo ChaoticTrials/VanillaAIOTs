@@ -10,6 +10,8 @@ displayName = "${mod.name}"
 displayURL = "${mod.source_url}"
 updateJSONURL = "https://assets.melanx.de/updates/vanilla-aiots.json"
 authors = "MelanX"
+bannerFile="${mod.modid}_banner.png"
+iconFile="${mod.modid}_icon.png"
 description = """
 Adds a ton of new AIOTs to the game! AIOT stands for \"All In One Tool\".
 """
@@ -30,21 +32,21 @@ Adds a ton of new AIOTs to the game! AIOT stands for \"All In One Tool\".
 
 [[dependencies.${ mod.modid }]]
     modId="libx"
-type = "optional"
-versionRange = "[1.21.1-6.0.15,)"
+    type = "optional"
+    versionRange = "[26.1.2-7.0.7,)"
     ordering = "AFTER"
     side = "BOTH"
 
 [[dependencies.${ mod.modid }]]
     modId = "morevanillatools"
     type = "optional"
-    versionRange = "[21.1,)"
-    ordering = "BEFORE"
+    versionRange = "[26.1,)"
+    ordering = "AFTER"
     side = "BOTH"
 
 [[dependencies.${ mod.modid }]]
     modId = "morevanillalib"
     type = "optional"
-    versionRange = "[21.1,)"
+    versionRange = "[26.1,)"
     ordering = "NONE"
     side = "BOTH"

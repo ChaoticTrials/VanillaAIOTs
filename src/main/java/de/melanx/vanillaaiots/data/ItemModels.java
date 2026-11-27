@@ -1,6 +1,7 @@
 package de.melanx.vanillaaiots.data;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.world.item.Item;
 import org.moddingx.libx.datagen.DatagenContext;
 import org.moddingx.libx.datagen.provider.model.ItemModelProviderBase;
@@ -17,7 +18,7 @@ public class ItemModels extends ItemModelProviderBase {
     }
 
     @Override
-    protected void defaultItem(ResourceLocation id, Item item) {
-        this.withExistingParent(id.getPath(), HANDHELD).texture("layer0", ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "item/" + id.getPath()));
+    protected void defaultItem(Item item, ItemModelGenerators itemModels) {
+        itemModels.generateFlatItem(item, ModelTemplates.FLAT_HANDHELD_ITEM);
     }
 }

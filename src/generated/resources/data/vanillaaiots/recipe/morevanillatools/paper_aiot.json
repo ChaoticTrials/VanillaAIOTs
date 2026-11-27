@@ -11,24 +11,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "morevanillatools:paper_sword"
-    },
-    {
-      "item": "morevanillatools:paper_pickaxe"
-    },
-    {
-      "item": "morevanillatools:paper_axe"
-    },
-    {
-      "item": "morevanillatools:paper_shovel"
-    },
-    {
-      "item": "morevanillatools:paper_hoe"
-    }
+    "morevanillatools:paper_sword",
+    "morevanillatools:paper_pickaxe",
+    "morevanillatools:paper_axe",
+    "morevanillatools:paper_shovel",
+    "morevanillatools:paper_hoe"
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:paper_aiot"
   }
 }

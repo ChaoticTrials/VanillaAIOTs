@@ -11,24 +11,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "morevanillatools:coal_sword"
-    },
-    {
-      "item": "morevanillatools:coal_pickaxe"
-    },
-    {
-      "item": "morevanillatools:coal_axe"
-    },
-    {
-      "item": "morevanillatools:coal_shovel"
-    },
-    {
-      "item": "morevanillatools:coal_hoe"
-    }
+    "morevanillatools:coal_sword",
+    "morevanillatools:coal_pickaxe",
+    "morevanillatools:coal_axe",
+    "morevanillatools:coal_shovel",
+    "morevanillatools:coal_hoe"
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:coal_aiot"
   }
 }

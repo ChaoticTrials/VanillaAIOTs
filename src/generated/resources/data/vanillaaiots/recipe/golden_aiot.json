@@ -3,35 +3,35 @@
   "category": "equipment",
   "ingredients": [
     {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "components": {
         "minecraft:damage": 0
       },
       "items": "minecraft:golden_sword"
     },
     {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "components": {
         "minecraft:damage": 0
       },
       "items": "minecraft:golden_pickaxe"
     },
     {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "components": {
         "minecraft:damage": 0
       },
       "items": "minecraft:golden_axe"
     },
     {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "components": {
         "minecraft:damage": 0
       },
       "items": "minecraft:golden_shovel"
     },
     {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "components": {
         "minecraft:damage": 0
       },
@@ -39,7 +39,6 @@
     }
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:golden_aiot"
   }
 }

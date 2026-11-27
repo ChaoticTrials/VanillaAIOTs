@@ -11,24 +11,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "morevanillatools:glowstone_sword"
-    },
-    {
-      "item": "morevanillatools:glowstone_pickaxe"
-    },
-    {
-      "item": "morevanillatools:glowstone_axe"
-    },
-    {
-      "item": "morevanillatools:glowstone_shovel"
-    },
-    {
-      "item": "morevanillatools:glowstone_hoe"
-    }
+    "morevanillatools:glowstone_sword",
+    "morevanillatools:glowstone_pickaxe",
+    "morevanillatools:glowstone_axe",
+    "morevanillatools:glowstone_shovel",
+    "morevanillatools:glowstone_hoe"
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:glowstone_aiot"
   }
 }

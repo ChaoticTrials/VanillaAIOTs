@@ -11,24 +11,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "morevanillatools:fiery_sword"
-    },
-    {
-      "item": "morevanillatools:fiery_pickaxe"
-    },
-    {
-      "item": "morevanillatools:fiery_axe"
-    },
-    {
-      "item": "morevanillatools:fiery_shovel"
-    },
-    {
-      "item": "morevanillatools:fiery_hoe"
-    }
+    "morevanillatools:fiery_sword",
+    "morevanillatools:fiery_pickaxe",
+    "morevanillatools:fiery_axe",
+    "morevanillatools:fiery_shovel",
+    "morevanillatools:fiery_hoe"
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:fiery_aiot"
   }
 }

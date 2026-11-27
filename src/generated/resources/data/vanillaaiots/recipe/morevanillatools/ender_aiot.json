@@ -11,24 +11,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "morevanillatools:ender_sword"
-    },
-    {
-      "item": "morevanillatools:ender_pickaxe"
-    },
-    {
-      "item": "morevanillatools:ender_axe"
-    },
-    {
-      "item": "morevanillatools:ender_shovel"
-    },
-    {
-      "item": "morevanillatools:ender_hoe"
-    }
+    "morevanillatools:ender_sword",
+    "morevanillatools:ender_pickaxe",
+    "morevanillatools:ender_axe",
+    "morevanillatools:ender_shovel",
+    "morevanillatools:ender_hoe"
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:ender_aiot"
   }
 }

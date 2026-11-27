@@ -11,24 +11,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "morevanillatools:redstone_sword"
-    },
-    {
-      "item": "morevanillatools:redstone_pickaxe"
-    },
-    {
-      "item": "morevanillatools:redstone_axe"
-    },
-    {
-      "item": "morevanillatools:redstone_shovel"
-    },
-    {
-      "item": "morevanillatools:redstone_hoe"
-    }
+    "morevanillatools:redstone_sword",
+    "morevanillatools:redstone_pickaxe",
+    "morevanillatools:redstone_axe",
+    "morevanillatools:redstone_shovel",
+    "morevanillatools:redstone_hoe"
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:redstone_aiot"
   }
 }

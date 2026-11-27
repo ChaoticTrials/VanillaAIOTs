@@ -11,24 +11,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "morevanillatools:quartz_sword"
-    },
-    {
-      "item": "morevanillatools:quartz_pickaxe"
-    },
-    {
-      "item": "morevanillatools:quartz_axe"
-    },
-    {
-      "item": "morevanillatools:quartz_shovel"
-    },
-    {
-      "item": "morevanillatools:quartz_hoe"
-    }
+    "morevanillatools:quartz_sword",
+    "morevanillatools:quartz_pickaxe",
+    "morevanillatools:quartz_axe",
+    "morevanillatools:quartz_shovel",
+    "morevanillatools:quartz_hoe"
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:quartz_aiot"
   }
 }

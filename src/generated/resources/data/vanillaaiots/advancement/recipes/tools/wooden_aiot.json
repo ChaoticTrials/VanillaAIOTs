@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:wooden_pickaxe"
+            "items": "minecraft:wooden_sword"
           }
         ]
       },
@@ -15,7 +15,7 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:wooden_axe"
+            "items": "minecraft:wooden_pickaxe"
           }
         ]
       },
@@ -25,13 +25,23 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:wooden_shovel"
+            "items": "minecraft:wooden_axe"
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
     "criterion3": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:wooden_shovel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "criterion4": {
       "conditions": {
         "items": [
           {
@@ -54,7 +64,8 @@
       "criterion0",
       "criterion1",
       "criterion2",
-      "criterion3"
+      "criterion3",
+      "criterion4"
     ]
   ],
   "rewards": {

@@ -3,28 +3,35 @@
   "category": "equipment",
   "ingredients": [
     {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "items": "minecraft:wooden_sword"
+    },
+    {
+      "neoforge:ingredient_type": "neoforge:components",
       "components": {
         "minecraft:damage": 0
       },
       "items": "minecraft:wooden_pickaxe"
     },
     {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "components": {
         "minecraft:damage": 0
       },
       "items": "minecraft:wooden_axe"
     },
     {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "components": {
         "minecraft:damage": 0
       },
       "items": "minecraft:wooden_shovel"
     },
     {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "components": {
         "minecraft:damage": 0
       },
@@ -32,7 +39,6 @@
     }
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:wooden_aiot"
   }
 }

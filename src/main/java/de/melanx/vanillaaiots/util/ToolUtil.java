@@ -6,7 +6,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -24,11 +23,9 @@ import static net.neoforged.neoforge.common.ItemAbilities.*;
 public class ToolUtil {
 
     public static final Set<ItemAbility> DEFAULT_AIOT_ABILITIES = Set.of(
-            AXE_DIG, AXE_STRIP, AXE_SCRAPE, AXE_WAX_OFF,
-            HOE_DIG, HOE_TILL,
-            SHOVEL_DIG, SHOVEL_FLATTEN, SHOVEL_DOUSE,
-            PICKAXE_DIG,
-            SWORD_DIG
+            AXE_STRIP, AXE_SCRAPE, AXE_WAX_OFF,
+            HOE_TILL,
+            SHOVEL_FLATTEN, SHOVEL_DOUSE
     );
 
     public static InteractionResult toolUse(UseOnContext context, ItemAbility toolAction) {
@@ -62,7 +59,7 @@ public class ToolUtil {
 
                 level.playSound(player, pos, sound, SoundSource.BLOCKS, 1, 1);
             } else if (state.getBlock() instanceof CampfireBlock && state.getValue(CampfireBlock.LIT)) {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     level.levelEvent(player, 1009, pos, 0);
                 }
                 CampfireBlock.dowse(player, level, pos, state);
@@ -70,12 +67,12 @@ public class ToolUtil {
             }
 
             if (modifiedState != null) {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     level.setBlock(pos, modifiedState, Block.UPDATE_ALL_IMMEDIATE);
-                    stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));
+                    stack.hurtAndBreak(1, player, context.getHand());
                 }
 
-                return InteractionResult.sidedSuccess(level.isClientSide);
+                return InteractionResult.SUCCESS;
             }
         }
 

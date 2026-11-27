@@ -30,7 +30,6 @@ public final class VanillaAIOTs extends ModXRegistration {
             system.addDataProvider(ItemModels::new);
             system.addDataProvider(Recipes::new);
             system.addDataProvider(ConditionalRecipes::new);
-            system.addDataProvider(SimplestCopperGearRecipes::new);
 //            system.addDataProvider(AetherLostContentRecipes::new);
             system.addDataProvider(AetherRecipes::new);
             system.addDataProvider(DeepAetherRecipes::new);

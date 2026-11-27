@@ -11,24 +11,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "morevanillatools:bone_sword"
-    },
-    {
-      "item": "morevanillatools:bone_pickaxe"
-    },
-    {
-      "item": "morevanillatools:bone_axe"
-    },
-    {
-      "item": "morevanillatools:bone_shovel"
-    },
-    {
-      "item": "morevanillatools:bone_hoe"
-    }
+    "morevanillatools:bone_sword",
+    "morevanillatools:bone_pickaxe",
+    "morevanillatools:bone_axe",
+    "morevanillatools:bone_shovel",
+    "morevanillatools:bone_hoe"
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:bone_aiot"
   }
 }

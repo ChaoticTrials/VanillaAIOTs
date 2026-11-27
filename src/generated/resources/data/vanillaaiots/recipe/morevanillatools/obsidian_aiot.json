@@ -11,24 +11,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "morevanillatools:obsidian_sword"
-    },
-    {
-      "item": "morevanillatools:obsidian_pickaxe"
-    },
-    {
-      "item": "morevanillatools:obsidian_axe"
-    },
-    {
-      "item": "morevanillatools:obsidian_shovel"
-    },
-    {
-      "item": "morevanillatools:obsidian_hoe"
-    }
+    "morevanillatools:obsidian_sword",
+    "morevanillatools:obsidian_pickaxe",
+    "morevanillatools:obsidian_axe",
+    "morevanillatools:obsidian_shovel",
+    "morevanillatools:obsidian_hoe"
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:obsidian_aiot"
   }
 }

@@ -6,7 +6,7 @@ import de.melanx.vanillaaiots.config.VanillaCondition;
 import de.melanx.vanillaaiots.registration.AIOTRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
@@ -27,7 +27,6 @@ public class ConditionalRecipes extends RecipeProviderBase implements CraftingEx
     protected void setup() {
         this.shapeless(this.output(AIOTRegistry.boneAiot), RecipeCategory.TOOLS, AIOTRegistry.boneAiot, ModItems.boneSword, ModItems.bonePickaxe, ModItems.boneAxe, ModItems.boneShovel, ModItems.boneHoe);
         this.shapeless(this.output(AIOTRegistry.coalAiot), RecipeCategory.TOOLS, AIOTRegistry.coalAiot, ModItems.coalSword, ModItems.coalPickaxe, ModItems.coalAxe, ModItems.coalShovel, ModItems.coalHoe);
-        this.shapeless(this.output(AIOTRegistry.copperAiot), RecipeCategory.TOOLS, AIOTRegistry.copperAiot, ModItems.copperSword, ModItems.copperPickaxe, ModItems.copperAxe, ModItems.copperShovel, ModItems.copperHoe);
         this.shapeless(this.output(AIOTRegistry.emeraldAiot), RecipeCategory.TOOLS, AIOTRegistry.emeraldAiot, ModItems.emeraldSword, ModItems.emeraldPickaxe, ModItems.emeraldAxe, ModItems.emeraldShovel, ModItems.emeraldHoe);
         this.shapeless(this.output(AIOTRegistry.enderAiot), RecipeCategory.TOOLS, AIOTRegistry.enderAiot, ModItems.enderSword, ModItems.enderPickaxe, ModItems.enderAxe, ModItems.enderShovel, ModItems.enderHoe);
         this.shapeless(this.output(AIOTRegistry.fieryAiot), RecipeCategory.TOOLS, AIOTRegistry.fieryAiot, ModItems.fierySword, ModItems.fieryPickaxe, ModItems.fieryAxe, ModItems.fieryShovel, ModItems.fieryHoe);
@@ -42,8 +41,8 @@ public class ConditionalRecipes extends RecipeProviderBase implements CraftingEx
         this.shapeless(this.output(AIOTRegistry.slimeAiot), RecipeCategory.TOOLS, AIOTRegistry.slimeAiot, ModItems.slimeSword, ModItems.slimePickaxe, ModItems.slimeAxe, ModItems.slimeShovel, ModItems.slimeHoe);
     }
 
-    private ResourceLocation output(@Nonnull Item item) {
-        return this.mod.resource(CompatHelper.MOREVANILLATOOLS + "/" + BuiltInRegistries.ITEM.getKey(item).getPath());
+    private Identifier output(@Nonnull Item item) {
+        return this.mod.id(CompatHelper.MOREVANILLATOOLS + "/" + BuiltInRegistries.ITEM.getKey(item).getPath());
     }
 
     @Override

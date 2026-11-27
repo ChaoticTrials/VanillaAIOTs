@@ -11,24 +11,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "morevanillatools:slime_sword"
-    },
-    {
-      "item": "morevanillatools:slime_pickaxe"
-    },
-    {
-      "item": "morevanillatools:slime_axe"
-    },
-    {
-      "item": "morevanillatools:slime_shovel"
-    },
-    {
-      "item": "morevanillatools:slime_hoe"
-    }
+    "morevanillatools:slime_sword",
+    "morevanillatools:slime_pickaxe",
+    "morevanillatools:slime_axe",
+    "morevanillatools:slime_shovel",
+    "morevanillatools:slime_hoe"
   ],
   "result": {
-    "count": 1,
     "id": "vanillaaiots:slime_aiot"
   }
 }

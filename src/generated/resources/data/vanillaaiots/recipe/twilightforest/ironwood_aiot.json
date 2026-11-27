@@ -11,34 +11,21 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "item": "twilightforest:ironwood_sword"
-    },
-    {
-      "item": "twilightforest:ironwood_pickaxe"
-    },
-    {
-      "item": "twilightforest:ironwood_axe"
-    },
-    {
-      "item": "twilightforest:ironwood_shovel"
-    },
-    {
-      "item": "twilightforest:ironwood_hoe"
-    }
+    "twilightforest:ironwood_sword",
+    "twilightforest:ironwood_pickaxe",
+    "twilightforest:ironwood_axe",
+    "twilightforest:ironwood_shovel",
+    "twilightforest:ironwood_hoe"
   ],
   "result": {
     "components": {
       "minecraft:enchantments": {
-        "levels": {
-          "minecraft:efficiency": 2,
-          "minecraft:fortune": 1,
-          "minecraft:knockback": 1,
-          "minecraft:unbreaking": 1
-        }
+        "minecraft:efficiency": 2,
+        "minecraft:fortune": 1,
+        "minecraft:knockback": 1,
+        "minecraft:unbreaking": 1
       }
     },
-    "count": 1,
     "id": "vanillaaiots:ironwood_aiot"
   }
 }

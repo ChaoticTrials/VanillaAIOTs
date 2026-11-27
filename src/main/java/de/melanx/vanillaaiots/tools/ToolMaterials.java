@@ -1,106 +1,54 @@
 package de.melanx.vanillaaiots.tools;
 
 import de.melanx.vanillaaiots.compat.CompatHelper;
-import de.melanx.vanillaaiots.compat.ItemOrTagId;
 import de.melanx.vanillaaiots.config.ConfigurableMaterial;
 import de.melanx.vanillaaiots.config.ModConfig;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.Tiers;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.Tags;
-import org.moddingx.libx.util.lazy.LazyValue;
+import net.minecraft.world.item.ToolMaterial;
 
-import javax.annotation.Nonnull;
-import java.util.function.Supplier;
+public class ToolMaterials {
 
-public enum ToolMaterials implements Tier {
+    public static final ToolMaterial WOODEN = ToolMaterials.createToolMaterial(ModConfig.ToolValues.wood, ToolMaterial.WOOD);
+    public static final ToolMaterial COPPER = ToolMaterials.createToolMaterial(ModConfig.ToolValues.copper, ToolMaterial.COPPER);
+    public static final ToolMaterial STONE = ToolMaterials.createToolMaterial(ModConfig.ToolValues.stone, ToolMaterial.STONE);
+    public static final ToolMaterial IRON = ToolMaterials.createToolMaterial(ModConfig.ToolValues.iron, ToolMaterial.IRON);
+    public static final ToolMaterial GOLDEN = ToolMaterials.createToolMaterial(ModConfig.ToolValues.gold, ToolMaterial.GOLD);
+    public static final ToolMaterial DIAMOND = ToolMaterials.createToolMaterial(ModConfig.ToolValues.diamond, ToolMaterial.DIAMOND);
+    public static final ToolMaterial NETHERITE = ToolMaterials.createToolMaterial(ModConfig.ToolValues.netherite, ToolMaterial.NETHERITE);
 
-    WOODEN(ModConfig.ToolValues.wood, Tiers.WOOD.getUses(), () -> Ingredient.of(ItemTags.PLANKS)),
-    STONE(ModConfig.ToolValues.stone, Tiers.STONE.getUses(), () -> Ingredient.of(Tags.Items.COBBLESTONES)),
-    IRON(ModConfig.ToolValues.iron, Tiers.IRON.getUses(), () -> Ingredient.of(Tags.Items.INGOTS_IRON)),
-    GOLDEN(ModConfig.ToolValues.gold, Tiers.GOLD.getUses(), () -> Ingredient.of(Tags.Items.INGOTS_GOLD)),
-    DIAMOND(ModConfig.ToolValues.diamond, Tiers.DIAMOND.getUses(), () -> Ingredient.of(Tags.Items.GEMS_DIAMOND)),
-    NETHERITE(ModConfig.ToolValues.netherite, Tiers.NETHERITE.getUses(), () -> Ingredient.of(Tags.Items.INGOTS_NETHERITE)),
+    public static final ToolMaterial BONE = ToolMaterials.createCompatMaterial("bone");
+    public static final ToolMaterial COAL = ToolMaterials.createCompatMaterial("coal");
+    public static final ToolMaterial EMERALD = ToolMaterials.createCompatMaterial("emerald");
+    public static final ToolMaterial ENDER = ToolMaterials.createCompatMaterial("ender");
+    public static final ToolMaterial FIERY = ToolMaterials.createCompatMaterial("fiery");
+    public static final ToolMaterial GLOWSTONE = ToolMaterials.createCompatMaterial("glowstone");
+    public static final ToolMaterial LAPIS = ToolMaterials.createCompatMaterial("lapis");
+    public static final ToolMaterial NETHER = ToolMaterials.createCompatMaterial("nether");
+    public static final ToolMaterial OBSIDIAN = ToolMaterials.createCompatMaterial("obsidian");
+    public static final ToolMaterial PAPER = ToolMaterials.createCompatMaterial("paper");
+    public static final ToolMaterial PRISMARINE = ToolMaterials.createCompatMaterial("prismarine");
+    public static final ToolMaterial QUARTZ = ToolMaterials.createCompatMaterial("quartz");
+    public static final ToolMaterial REDSTONE = ToolMaterials.createCompatMaterial("redstone");
+    public static final ToolMaterial SLIME = ToolMaterials.createCompatMaterial("slime");
 
-    BONE("bone", () -> Ingredient.of(Tags.Items.BONES)),
-    COAL("coal", () -> Ingredient.of(Items.COAL)),
-    COPPER("copper", () -> Ingredient.of(Tags.Items.INGOTS_COPPER)),
-    EMERALD("emerald", () -> Ingredient.of(Tags.Items.GEMS_EMERALD)),
-    ENDER("ender", () -> Ingredient.of(Tags.Items.ENDER_PEARLS)),
-    FIERY("fiery", () -> Ingredient.of(Items.MAGMA_BLOCK)),
-    GLOWSTONE("glowstone", () -> Ingredient.of(Tags.Items.DUSTS_GLOWSTONE)),
-    LAPIS("lapis", () -> Ingredient.of(Tags.Items.GEMS_LAPIS)),
-    NETHER("nether", () -> Ingredient.of(Items.NETHER_BRICKS)),
-    OBSIDIAN("obsidian", () -> Ingredient.of(Tags.Items.OBSIDIANS)),
-    PAPER("paper", () -> Ingredient.of(Items.PAPER)),
-    PRISMARINE("prismarine", () -> Ingredient.of(Tags.Items.GEMS_PRISMARINE)),
-    QUARTZ("quartz", () -> Ingredient.of(Tags.Items.GEMS_QUARTZ)),
-    REDSTONE("redstone", () -> Ingredient.of(Tags.Items.DUSTS_REDSTONE)),
-    SLIME("slime", () -> Ingredient.of(Tags.Items.SLIME_BALLS)),
+    public static final ToolMaterial SKYROOT = ToolMaterials.createCompatMaterial("skyroot");
+    public static final ToolMaterial HOLYSTONE = ToolMaterials.createCompatMaterial("holystone");
+    public static final ToolMaterial ZANITE = ToolMaterials.createCompatMaterial("zanite");
+    public static final ToolMaterial GRAVITITE = ToolMaterials.createCompatMaterial("gravitite");
+    public static final ToolMaterial VALKYRIE = ToolMaterials.createCompatMaterial("valkyrie");
 
-    SKYROOT("skyroot", () -> CompatHelper.isLoaded(CompatHelper.AETHER) ? CompatHelper.getIngredientByIds(new ItemOrTagId(CompatHelper.AETHER, "skyroot_repairing", true)) : Ingredient.EMPTY),
-    HOLYSTONE("holystone", () -> CompatHelper.isLoaded(CompatHelper.AETHER) ? CompatHelper.getIngredientByIds(new ItemOrTagId(CompatHelper.AETHER, "holystone_repairing", true)) : Ingredient.EMPTY),
-    ZANITE("zanite", () -> CompatHelper.isLoaded(CompatHelper.AETHER) ? CompatHelper.getIngredientByIds(new ItemOrTagId(CompatHelper.AETHER, "zanite_repairing", true)) : Ingredient.EMPTY),
-    GRAVITITE("gravitite", () -> CompatHelper.isLoaded(CompatHelper.AETHER) ? CompatHelper.getIngredientByIds(new ItemOrTagId(CompatHelper.AETHER, "gravitite_repairing", true)) : Ingredient.EMPTY),
-    VALKYRIE("valkyrie", () -> CompatHelper.isLoaded(CompatHelper.AETHER) ? CompatHelper.getIngredientByIds(new ItemOrTagId(CompatHelper.AETHER, "valkyrie_repairing", true)) : Ingredient.EMPTY),
+    public static final ToolMaterial PHOENIX = ToolMaterials.createCompatMaterial("phoenix");
 
-    PHOENIX("phoenix", () -> Ingredient.EMPTY),
+    public static final ToolMaterial SKYJADE = ToolMaterials.createCompatMaterial("skyjade");
+    public static final ToolMaterial STRATUS = ToolMaterials.createCompatMaterial("stratus");
 
-    SKYJADE("skyjade", () -> CompatHelper.isLoaded(CompatHelper.DEEP_AETHER) ? CompatHelper.getIngredientByIds(new ItemOrTagId(CompatHelper.DEEP_AETHER, "skyjade_repairing", true)) : Ingredient.EMPTY),
-    STRATUS("stratus", () -> CompatHelper.isLoaded(CompatHelper.DEEP_AETHER) ? CompatHelper.getIngredientByIds(new ItemOrTagId(CompatHelper.DEEP_AETHER, "stratus_repairing", true)) : Ingredient.EMPTY),
-    IRONWOOD("ironwood", () -> CompatHelper.isLoaded(CompatHelper.TWILIGHT_FOREST) ? CompatHelper.getIngredientByIds(new ItemOrTagId(CompatHelper.TWILIGHT_FOREST, "repairs_ironwood_tools", true)) : Ingredient.EMPTY),
-    STEELEAF("steeleaf", () -> CompatHelper.isLoaded(CompatHelper.TWILIGHT_FOREST) ? CompatHelper.getIngredientByIds(new ItemOrTagId(CompatHelper.TWILIGHT_FOREST, "repairs_steeleaf_tools", true)) : Ingredient.EMPTY);
+    public static final ToolMaterial IRONWOOD = ToolMaterials.createCompatMaterial("ironwood");
+    public static final ToolMaterial STEELEAF = ToolMaterials.createCompatMaterial("steeleaf");
 
-    private final ConfigurableMaterial material;
-    private final int durability;
-    private final LazyValue<Ingredient> repairIngredient;
-
-    ToolMaterials(String material, Supplier<Ingredient> repairIngredient) {
-        int baseDurability = CompatHelper.getDurabilityFor(material);
-        this.material = ConfigurableMaterial.of(CompatHelper.getTierFor(material));
-        this.durability = (int) (baseDurability * ModConfig.durabilityModifier);
-        this.repairIngredient = new LazyValue<>(repairIngredient);
+    private static ToolMaterial createToolMaterial(ConfigurableMaterial material, ToolMaterial vanilla) {
+        return new ToolMaterial(material.incorrectBlockForDrops(), (int) (vanilla.durability() * ModConfig.durabilityModifier), material.speed(), material.attackDamageBonus(), material.enchantmentValue(), vanilla.repairItems());
     }
 
-    ToolMaterials(ConfigurableMaterial material, int baseDurability, Supplier<Ingredient> repairIngredient) {
-        this.material = material;
-        this.durability = (int) (baseDurability * ModConfig.durabilityModifier);
-        this.repairIngredient = new LazyValue<>(repairIngredient);
-    }
-
-    @Override
-    public int getUses() {
-        return this.durability;
-    }
-
-    @Override
-    public float getSpeed() {
-        return this.material.speed();
-    }
-
-    @Override
-    public float getAttackDamageBonus() {
-        return this.material.attackDamageBonus();
-    }
-
-    @Nonnull
-    @Override
-    public TagKey<Block> getIncorrectBlocksForDrops() {
-        return this.material.incorrectBlockForDrops();
-    }
-
-    @Override
-    public int getEnchantmentValue() {
-        return this.material.enchantmentValue();
-    }
-
-    @Nonnull
-    @Override
-    public Ingredient getRepairIngredient() {
-        return this.repairIngredient.get();
+    private static ToolMaterial createCompatMaterial(String name) {
+        return CompatHelper.createTier(CompatHelper.getTierFor(name));
     }
 }

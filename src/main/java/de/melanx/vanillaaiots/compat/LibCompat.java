@@ -3,28 +3,28 @@ package de.melanx.vanillaaiots.compat;
 import de.melanx.morevanillalib.util.ComponentUtil;
 import de.melanx.vanillaaiots.items.BaseAiot;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.neoforged.fml.ModList;
 
-import java.util.List;
+import javax.annotation.Nonnull;
+import java.util.function.Consumer;
 
 public class LibCompat {
 
     public static final String MODID = "morevanillalib";
 
-    public static void editHoverText(BaseAiot item, ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag isAdvanced) {
-        if (Screen.hasShiftDown()) {
-            tooltip.add(ComponentUtil.getTooltip("durability", item.getTier().getUses()).withStyle(ChatFormatting.GRAY));
-            if (item.getTier().getRepairIngredient().getItems().length != 0 && !item.getTier().getRepairIngredient().getItems()[0].is(Items.BARRIER) && item.getTier().getRepairIngredient().getItems().length == 1) {
-                tooltip.add(ComponentUtil.getTooltip("repairing_item", item.getTier().getRepairIngredient().getItems()[0].getItem().getDescription().getString()).withStyle(ChatFormatting.GRAY));
-            }
+    public static void editHoverText(BaseAiot item, @Nonnull ItemStack itemStack, @Nonnull Item.TooltipContext context, @Nonnull TooltipDisplay display, @Nonnull Consumer<Component> tooltip, @Nonnull TooltipFlag tooltipFlag) {
+        if (tooltipFlag.hasShiftDown()) {
+            tooltip.accept(ComponentUtil.getTooltip("durability", itemStack.get(DataComponents.MAX_DAMAGE)).withStyle(ChatFormatting.GRAY));
+            Item repairItem = itemStack.get(DataComponents.REPAIRABLE).items().get(0).value();
+            tooltip.accept(ComponentUtil.getTooltip("repairing_item", repairItem.getName(repairItem.getDefaultInstance()).getString()).withStyle(ChatFormatting.GRAY));
         } else {
-            tooltip.add(ComponentUtil.getTooltip("more_information").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
+            tooltip.accept(ComponentUtil.getTooltip("more_information").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
         }
     }
 

@@ -8,9 +8,9 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
@@ -25,28 +25,23 @@ import java.util.List;
 
 public class TwilightForestRecipes extends RecipeProviderBase implements CraftingExtension, SmithingExtension {
 
-    private final HolderLookup.RegistryLookup<Enchantment> enchantmentRegistryLookup;
-
     public TwilightForestRecipes(DatagenContext context) {
         super(context);
-        this.enchantmentRegistryLookup = context.registries().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
     }
 
     @Override
     protected void setup() {
-        ItemStack ironwoodAiot = new ItemStack(AIOTRegistry.ironwoodAiot);
-        ItemStack steeleafAiot = new ItemStack(AIOTRegistry.steeleafAiot);
-
-        TwilightForestAIOTs.IronwoodAiot.applyEnchantments(ironwoodAiot, this.enchantmentRegistryLookup);
-        TwilightForestAIOTs.SteeleafAiot.applyEnchantments(steeleafAiot, this.enchantmentRegistryLookup);
+        // must be the lookup of the recipe runner, otherwise the enchantment holders can't be serialized
+        HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+        ItemStackTemplate ironwoodAiot = TwilightForestAIOTs.IronwoodAiot.applyEnchantments(AIOTRegistry.ironwoodAiot, enchantments);
+        ItemStackTemplate steeleafAiot = TwilightForestAIOTs.SteeleafAiot.applyEnchantments(AIOTRegistry.steeleafAiot, enchantments);
 
         this.shapeless(this.output(AIOTRegistry.ironwoodAiot), RecipeCategory.TOOLS, ironwoodAiot, TFItems.IRONWOOD_SWORD, TFItems.IRONWOOD_PICKAXE, TFItems.IRONWOOD_AXE, TFItems.IRONWOOD_SHOVEL, TFItems.IRONWOOD_HOE);
         this.shapeless(this.output(AIOTRegistry.steeleafAiot), RecipeCategory.TOOLS, steeleafAiot, TFItems.STEELEAF_SWORD, TFItems.STEELEAF_PICKAXE, TFItems.STEELEAF_AXE, TFItems.STEELEAF_SHOVEL, TFItems.STEELEAF_HOE);
     }
 
-    private ResourceLocation output(@Nonnull Item item) {
-        //noinspection ConstantConditions
-        return this.mod.resource(CompatHelper.TWILIGHT_FOREST + "/" + BuiltInRegistries.ITEM.getKey(item).getPath());
+    private Identifier output(@Nonnull Item item) {
+        return this.mod.id(CompatHelper.TWILIGHT_FOREST + "/" + BuiltInRegistries.ITEM.getKey(item).getPath());
     }
 
     @Override

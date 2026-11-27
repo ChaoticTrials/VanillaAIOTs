@@ -1,8 +1,9 @@
 plugins {
-    id 'org.moddingx.modgradle.meta' version '5.1.5'
+    id 'org.moddingx.modgradle.meta' version '5.1.6'
 }
 
 repositories {
+    mavenLocal()
     maven {
         name = "ModMaven"
         url = "https://modmaven.dev/"
@@ -29,16 +30,15 @@ repositories {
 }
 
 var dev = System.getenv('IS_DEV')?.toBoolean() ?: false
-var baseVersion = '21.1'
-var libxVersion = '1.21.1-6.0.15'
-var jeiVersion = '19.21.0.247'
-var morevanillalibVersion = '21.1.4'
-var morevanillatoolsVersion = '21.1.2'
-var simplestcoppergearVersion = '1.0.7'
+var baseVersion = '26.1'
+var libxVersion = '26.1.2-7.0.7'
+var jeiVersion = '29.21.0.66'
+var morevanillalibVersion = '26.1.0'
+var morevanillatoolsVersion = '26.1.0'
 var aetherVersion = '1.21.1-1.5.8-neoforge'
 var deepaetherVersion = '1.21.1-1.1.5'
 var aetherlostcontentVersion = 'no 1.21 version yet' // todo
-var twilightForestVersion = '4.7.3196'
+var twilightForestVersion = '4.9.3960'
 var owoVersion = '0.12.15.1-beta.3+1.21'
 var structuregelapiVersion = 'dependency of aether lost content, not required yet' // todo
 
@@ -55,7 +55,7 @@ mod.configure {
         }
     }
 
-    neoforge project.hasProperty('neo_version') ? project.neo_version : "${baseVersion}.118"
+    neoforge "${baseVersion}.2.130"
 
     license 'The Apache License, Version 2.0'
     github 'ChaoticTrials/VanillaAIOTs'
@@ -89,9 +89,9 @@ mod.configure {
             require 'libx'
             optional 'morevanillalib'
             optional 'morevanillatools'
-            optional 'simplest-copper-gear'
-            optional 'aether'
-            optional 'deep-aether'
+//            optional 'aether'
+//            optional 'deep-aether'
+            version '26.1.2'
         }
         curseforge {
             projectId 482123
@@ -109,15 +109,16 @@ dependencies {
     implementation "org.moddingx:LibX:${libxVersion}"
     implementation "de.melanx:MoreVanillaLib:${morevanillalibVersion}"
     implementation "de.melanx:MoreVanillaTools:${morevanillatoolsVersion}"
-    implementation "mezz.jei:jei-1.${baseVersion}-neoforge:${jeiVersion}"
+    implementation "mezz.jei:jei-${baseVersion}.2-neoforge:${jeiVersion}"
 
-    implementation "maven.modrinth:simplest-copper-gear:${simplestcoppergearVersion}"
-    implementation "maven.modrinth:aether:${aetherVersion}"
-    implementation "maven.modrinth:deep-aether:${deepaetherVersion}"
+//    implementation "maven.modrinth:aether:${aetherVersion}"
+//    implementation "maven.modrinth:deep-aether:${deepaetherVersion}"
 //    implementation "maven.modrinth:aether-lost-content:${aetherlostcontentVersion}"
 
-    implementation "team-twilight:twilightforest:${twilightForestVersion}:universal"
+    implementation "team-twilight:twilightforest:${twilightForestVersion}"
 
-    implementation "maven.modrinth:owo-lib:${owoVersion}"
+//    implementation "maven.modrinth:owo-lib:${owoVersion}"
 //    runtimeOnly "maven.modrinth:structure-gel-api:${structuregelapiVersion}"
+
+    runtimeOnly "de.melanx:RecipePrinter:26.1.1"
 }
